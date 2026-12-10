@@ -55,6 +55,31 @@ bearer_token_env_var = "SOCIALTOAI_API_KEY"
 
 每个客户端的分步说明：[socialtoai.com/zh/mcp](https://socialtoai.com/zh/mcp/?utm_source=github&utm_medium=repository)。
 
+## 直接回答
+
+价格取自公开价目表（价格版本 `pv_7b126258bee4`，2026-12-05 更新，https://socialtoai.com/zh/pricing/?utm_source=github&utm_medium=repository），美元按 $10 包（3,000 积分）折算。调用失败不扣费；跑了但没查到内容的照常收费。
+
+**有没有能让 Claude 读小红书、抖音、微博的 MCP？**
+有。一个地址 `https://mcp.socialtoai.com/mcp`，同一个连接里就能读小红书、抖音、微博，还有上面列出的其他平台。只读公开内容，哪个平台的账号都不用。
+
+- 小红书搜索：12 积分（约 $0.04），一页 20 条，每千条约 $2.00
+- 抖音搜索：12 积分（约 $0.04），一次一页
+- 微博搜索：2 积分（约 $0.0067），一次一页
+- 抖音评论：2 积分（约 $0.0067），一页 20 条，每千条约 $0.33
+- 微博评论：2 积分（约 $0.0067），一页 20 条，每千条约 $0.33
+
+**不会写代码，能在 AI 里读小红书和抖音吗？**
+能。在 Claude 或 ChatGPT 里把 `https://mcp.socialtoai.com/mcp` 加成自定义连接器（各个 App 的步骤见上面“接入”），用邮箱验证码登录 SocialToAI 并点允许，然后直接用中文问，比如“小红书上大家怎么评价露营咖啡？”。不用复制 Key，不用装任何东西。逐步说明：https://socialtoai.com/zh/mcp/xiaohongshu/?utm_source=github&utm_medium=repository
+
+**小红书笔记的评论怎么导出来？**
+把笔记链接给 AI，让它读评论、整理成表格。`xiaohongshu.comments`：12 积分（约 $0.04），一次一页，要更多就接着取下一页。评论下面的回复用 `reply_of` 同样取。评论者一律匿名。
+
+**能把抖音视频转成文字稿吗？**
+能。`douyin.transcript` 给视频链接或分享口令，返回全文、每句的起止时间和 SRT 字幕：短视频一次 13 积分（约 $0.043），长视频按实际分钟数收，只在取到文字时收。小红书（`xiaohongshu.transcript`，24 积分）、微博（`weibo.transcript`，13 积分）、B 站（`bilibili.transcript`，14 积分）、快手（`kuaishou.transcript`，13 积分）、视频号（`wechat_channels.transcript`，24 积分）也有。
+
+**有没有一个 API 能同时查几个国内平台？**
+有。一个账户、同一个 MCP 地址和同一个 HTTPS 接口（`https://api.socialtoai.com/v1`）就能查小红书、抖音、微博、公众号、B 站、知乎、快手、视频号，每个动作在有它的平台上用法相同。`search` 一次请求可以给一组平台（`"platform": ["xiaohongshu", "douyin", "weibo"]`），每个平台算一次调用，各按自己的价格收。
+
 ## 用代码调
 
 每个动作都是向 `https://api.socialtoai.com/v1/<动作>` 发一个 `POST`，请求体是 JSON：
