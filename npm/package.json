@@ -1,0 +1,45 @@
+{
+  "name": "socialtoai-mcp",
+  "version": "0.1.0",
+  "description": "Local (stdio) MCP server for SocialToAI: read public posts, comments, profiles and trending boards from 18 platforms, including Reddit, TikTok, X, RedNote and Douyin. Forwards to https://mcp.socialtoai.com/mcp with your API key.",
+  "mcpName": "com.socialtoai/socialtoai",
+  "type": "module",
+  "bin": {
+    "socialtoai-mcp": "bin/socialtoai-mcp.js"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "social-media",
+    "reddit",
+    "tiktok",
+    "xiaohongshu",
+    "rednote",
+    "douyin",
+    "claude",
+    "cursor"
+  ],
+  "homepage": "https://socialtoai.com/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/socialtoai/socialtoai-mcp.git",
+    "directory": "npm"
+  },
+  "bugs": {
+    "url": "https://github.com/socialtoai/socialtoai-mcp/issues"
+  },
+  "author": "SocialToAI Team <support@socialtoai.com>",
+  "license": "MIT"
+}
