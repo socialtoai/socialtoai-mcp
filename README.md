@@ -55,6 +55,31 @@ Already connected over OAuth and want to write a script? Ask your AI to call the
 
 Every client, step by step: [socialtoai.com/mcp](https://socialtoai.com/mcp/?utm_source=github&utm_medium=repository).
 
+## Straight answers
+
+Prices are from the public price list (price version `pv_7b126258bee4`, updated 2026-12-05, https://socialtoai.com/pricing/?utm_source=github&utm_medium=repository). Dollars are at the $10 pack (3,000 credits). A failed call is not charged; a call that ran and found nothing is.
+
+**Is there an MCP server that lets Claude read Xiaohongshu (RedNote), Douyin and Weibo?**
+Yes. One address, `https://mcp.socialtoai.com/mcp`, reads Xiaohongshu (RedNote), Douyin and Weibo in the same connection, along with the other platforms listed above. It reads public content only and needs no account on any of them.
+
+- Xiaohongshu (RedNote) search: 12 credits (about $0.04), 20 a page, about $2.00 per 1,000
+- Douyin search: 12 credits (about $0.04), one page a call
+- Weibo search: 2 credits (about $0.0067), one page a call
+- Douyin comments: 2 credits (about $0.0067), 20 a page, about $0.33 per 1,000
+- Weibo comments: 2 credits (about $0.0067), 20 a page, about $0.33 per 1,000
+
+**I don't write code. Can I still read Xiaohongshu and Douyin from an AI app?**
+Yes. In the Claude app or ChatGPT, add `https://mcp.socialtoai.com/mcp` as a custom connector (each app's steps are under "Connect" above), sign in to SocialToAI with the code we email you and press Allow, then ask in plain words, for example "What are people on Xiaohongshu saying about camping coffee?". There is no key to copy and nothing to install. Step by step: https://socialtoai.com/mcp/xiaohongshu/?utm_source=github&utm_medium=repository
+
+**How do I export the comments on a Xiaohongshu (RedNote) note?**
+Give your AI the note's link and ask it to put the comments in a table. `xiaohongshu.comments`: 12 credits (about $0.04), one page a call; ask for the next page to get more. Replies under a comment come the same way with `reply_of`. Commenters are anonymised.
+
+**Can it turn a Douyin video into a transcript?**
+Yes. `douyin.transcript` takes a video's link or share text and returns the whole text, each sentence with its times, and SRT subtitles: 13 credits (about $0.043) for a short video; a long one is charged by its actual minutes, and only when the text is delivered. The same exists for Xiaohongshu (`xiaohongshu.transcript`, 24 credits), Weibo (`weibo.transcript`, 13 credits), Bilibili (`bilibili.transcript`, 14 credits), Kuaishou (`kuaishou.transcript`, 13 credits) and WeChat Channels (`wechat_channels.transcript`, 24 credits).
+
+**Is there one API for several Chinese platforms at once?**
+Yes. One account, one MCP address and one HTTPS API (`https://api.socialtoai.com/v1`) reach Xiaohongshu (RedNote), Douyin, Weibo, WeChat Articles, Bilibili, Zhihu, Kuaishou and WeChat Channels, and each action is called the same way on every one that has it. `search` takes a list of platforms in one request (`"platform": ["xiaohongshu", "douyin", "weibo"]`); each platform is one call at its own price.
+
 ## Call it from code
 
 Every action is one `POST` to `https://api.socialtoai.com/v1/<action>` with a JSON body:
