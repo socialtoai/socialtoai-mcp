@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.socialtoai/socialtoai",
   "title": "SocialToAI",
-  "description": "Social media data for AI agents: one MCP address, 18 platforms. Pay per call; failed calls are free.",
+  "description": "Social media data for AI agents: one MCP address, 20 platforms. Pay per call; failed calls are free.",
   "websiteUrl": "https://socialtoai.com/",
   "repository": {
     "url": "https://github.com/socialtoai/socialtoai-mcp",
     "source": "github"
   },
-  "version": "2.2.0",
+  "version": "2.4.0",
   "remotes": [
     {
       "type": "streamable-http",
@@ -17,6 +17,42 @@
         {
           "name": "X-API-Key",
           "description": "Optional. Clients sign in with OAuth by default; a developer tool may send a SocialToAI API key here instead, created at https://socialtoai.com/console/.",
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "socialtoai-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SOCIALTOAI_API_KEY",
+          "description": "Your SocialToAI API key, created at https://socialtoai.com/console/keys/",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "registryType": "pypi",
+      "identifier": "socialtoai-mcp",
+      "version": "0.1.1",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SOCIALTOAI_API_KEY",
+          "description": "Your SocialToAI API key, created at https://socialtoai.com/console/keys/",
+          "isRequired": true,
           "isSecret": true
         }
       ]
