@@ -1,5 +1,7 @@
 # socialtoai-mcp
 
+<!-- mcp-name: com.socialtoai/socialtoai -->
+
 Run [SocialToAI](https://socialtoai.com) as a local (stdio) MCP server. It lets Claude, Cursor, Codex, VS Code, Windsurf, Cline or any MCP client read publicly visible social media content: posts, comments, profiles and trending boards from 18 platforms, including Reddit, TikTok, Instagram, X, YouTube, LinkedIn, Xiaohongshu (RedNote), Douyin, Weibo and Bilibili. Every answer links back to its source posts.
 
 This package is a thin relay: it passes MCP messages between your client and the hosted server at `https://mcp.socialtoai.com/mcp`, adding your API key to each request. The tools, prices and data are the same as the hosted server.

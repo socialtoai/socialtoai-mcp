@@ -14,7 +14,7 @@ import threading
 import urllib.error
 import urllib.request
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 HELP = f"""socialtoai-mcp {__version__}
 
