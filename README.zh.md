@@ -1,5 +1,7 @@
 # SocialToAI MCP 服务
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-socialtoai-socialtoai-mcp-237dbbb9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-socialtoai-socialtoai-mcp-237dbbb9)
+
 [English](README.md)
 
 SocialToAI 是一个让 AI 工具读取社交媒体上公开可见内容（帖子、评论、账号、热榜）的 API 和 MCP 服务，覆盖 TikTok、Instagram、X、Reddit、YouTube、小红书、抖音、微博 等 20 个平台。按预付积分计费，失败不扣。
