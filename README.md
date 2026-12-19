@@ -1,5 +1,7 @@
 # SocialToAI MCP server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-socialtoai-socialtoai-mcp-237dbbb9/badge.svg)](https://www.tensorblock.co/mcp/servers/github-socialtoai-socialtoai-mcp-237dbbb9)
+
 [中文](README.zh.md)
 
 SocialToAI is an API and MCP server that lets AI tools read publicly visible social media content (posts, comments, profiles and trends) from 20 platforms, including TikTok, Instagram, X (Twitter), Reddit, YouTube, Xiaohongshu (RedNote), Douyin, Weibo. It is billed in prepaid credits, and failed calls are free.
